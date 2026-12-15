@@ -1,5 +1,10 @@
 # dsh-archive-keeper（归档守护）
 
+[![DSH 0.2.x / 0.3.x](https://img.shields.io/badge/DSH-0.2.x%20%7C%200.3.x-4B6BFB)](https://github.com/Isle-ux/dsh-archive-keeper-plugin#%E5%85%BC%E5%AE%B9%E6%80%A7)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Isle-ux/dsh-archive-keeper-plugin?label=release)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/releases)
+[![GitHub stars](https://img.shields.io/github/stars/Isle-ux/dsh-archive-keeper-plugin?style=social)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/stargazers)
+
 > [English](README.en.md) | 中文
 
 DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessions/` 会堆下一大坨再也不会翻的原文。
@@ -7,6 +12,8 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 这个插件把归档会话**自动提炼成结构化要点**，并在对话头部加一个「归档守护」面板，让你逐条决定去留 —— 而且**任何删除都先移入回收站，随时可恢复**。
 
 > 本包随附全部运行所需代码，安装后即可独立运行。
+
+**适合**：长期用 DSH、归档越攒越多，既想清磁盘又怕丢上下文的人。
 
 ---
 
@@ -303,6 +310,19 @@ git clone https://github.com/Isle-ux/dsh-archive-keeper-plugin.git
 > ⚠️ 本插件最初按 DSH `0.2.0-rc.2` 开发，`0.2.1-rc.5` 上复验，`0.2.2-rc.1`、`0.3.0-rc.1` / `0.3.0-rc.2` 上做过静态核验。
 > 版本范围写在 `package.json` 的 `engines.dsh`，DSH 安装器会按它校验（`0.4.0` 起拒装）；
 > 如果你的 DSH 版本对插件清单有不同要求（比如 `dsh.client` 字段格式），仍可能需要按你的版本调整 `package.json`。
+
+### 和同类插件的关系
+
+DSH 生态里和「会话归档」沾边的插件主要有三类，定位并不一样：
+
+| 插件 | 它解决的问题 | 和归档守护的区别 |
+| --- | --- | --- |
+| **dsh-archive-keeper**（本插件） | 归档后**自动提炼要点**，并逐条决定「保留原文 / 只留摘要 / 彻底删除」，所有删除先入回收站 | — |
+| [dsh-session-flow](https://github.com/YeqingTang/dsh-session-flow) | 把会话流重做成可折叠时间线、跨会话档案柜、血缘树与 ZIP 导出 | 偏「回顾 / 导出工作台」，不做归档的留存决策，也没有可恢复删除 |
+| [dsh-session-manager](https://github.com/SunshineR04/dsh-session-manager) | 在设置页管理归档会话：列出、恢复、彻底删除（物理删除，无备份层） | 只有管理动作，不提炼摘要；删除不可恢复 |
+| [dsh-session-digest](https://github.com/dengwei84/dsh-session-digest) | 用工具把别的会话读成紧凑 digest，塞进当前上下文 | 偏 Agent 读取，不产生归档摘要、不管理去留 |
+
+一句话：**别人帮你「看历史」，归档守护帮你「决定历史留不留」**，而且每一步都能撤回。
 
 ### 与其他插件的兼容性
 

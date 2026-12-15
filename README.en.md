@@ -1,5 +1,10 @@
 # dsh-archive-keeper
 
+[![DSH 0.2.x / 0.3.x](https://img.shields.io/badge/DSH-0.2.x%20%7C%200.3.x-4B6BFB)](https://github.com/Isle-ux/dsh-archive-keeper-plugin#compatibility)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Isle-ux/dsh-archive-keeper-plugin?label=release)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/releases)
+[![GitHub stars](https://img.shields.io/github/stars/Isle-ux/dsh-archive-keeper-plugin?style=social)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/stargazers)
+
 > English | [中文](README.md)
 
 Archiving a session in DSH only flips a flag — it never touches the disk. Over time,
@@ -10,6 +15,8 @@ This plugin **automatically condenses archived sessions into structured digests*
 and **every deletion goes to a trash folder first, fully recoverable**.
 
 > Ships with all runtime code included. Installs and runs standalone.
+
+**Who it's for:** people who use DSH long-term, whose archive keeps growing, and who want to free disk space without losing the context that mattered.
 
 ---
 
@@ -364,6 +371,19 @@ plugins). This package **bundles all runtime code** — no extra dependencies to
 > `package.json` as `engines.dsh` and the DSH installer enforces it (`0.4.0` and up is refused). If
 > your DSH version has different requirements for plugin manifests (e.g. the `dsh.client` field
 > format), you may still need to adjust `package.json` for your version.
+
+### How it compares
+
+Three kinds of plugins touch "session archiving" in the DSH ecosystem, and they solve different problems:
+
+| Plugin | What it solves | Difference from Archive Keeper |
+| --- | --- | --- |
+| **dsh-archive-keeper** (this plugin) | Auto-digests an archived session, then lets you choose keep original / summary only / hard delete, with every deletion recoverable | — |
+| [dsh-session-flow](https://github.com/YeqingTang/dsh-session-flow) | Rebuilds the session stream into a folded timeline, cross-session archive, lineage tree and ZIP export | A review/export workbench; it does not make keep-or-delete decisions or offer recoverable deletion |
+| [dsh-session-manager](https://github.com/SunshineR04/dsh-session-manager) | Lists, restores and permanently deletes archived sessions from Settings (physical delete, no backup layer) | Management actions only — no digest, and deletion is not recoverable |
+| [dsh-session-digest](https://github.com/dengwei84/dsh-session-digest) | Reads another session into a compact digest as a tool for the current context | Aimed at agent reading, not at digesting archives or managing their fate |
+
+In one line: **the others help you look at history; Archive Keeper helps you decide what history to keep** — and every step is reversible.
 
 ### Compatibility with other plugins
 
