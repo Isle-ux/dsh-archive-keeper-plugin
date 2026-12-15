@@ -1,6 +1,7 @@
 # dsh-archive-keeper（归档守护）
 
 [![DSH 0.2.x / 0.3.x](https://img.shields.io/badge/DSH-0.2.x%20%7C%200.3.x-4B6BFB)](https://github.com/Isle-ux/dsh-archive-keeper-plugin#%E5%85%BC%E5%AE%B9%E6%80%A7)
+[![npm](https://img.shields.io/npm/v/dsh-archive-keeper)](https://www.npmjs.com/package/dsh-archive-keeper)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Isle-ux/dsh-archive-keeper-plugin?label=release)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/releases)
 [![GitHub stars](https://img.shields.io/github/stars/Isle-ux/dsh-archive-keeper-plugin?style=social)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/stargazers)
