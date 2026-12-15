@@ -250,9 +250,18 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 
 ## 安装
 
-有三种方式，任选其一。
+有四种方式，任选其一。
 
-### 方式一：从 GitHub 直接安装（推荐）
+### 方式一：从 npm 安装（推荐）
+
+```bash
+npm i dsh-archive-keeper
+```
+
+这是最稳的方式：npm 上的是已发布的正式版本（当前 `1.4.2`），不用连 GitHub，也不用管 SSH。
+装好后按下面的说明加进 profile 即可。
+
+### 方式二：从 GitHub 直接安装
 
 ```bash
 npm i git+https://github.com/Isle-ux/dsh-archive-keeper-plugin.git
@@ -269,13 +278,13 @@ npm i git+https://github.com/Isle-ux/dsh-archive-keeper-plugin.git
 npm i git+https://github.com/Isle-ux/dsh-archive-keeper-plugin.git --registry=https://registry.npmmirror.com
 ```
 
-### 方式二：下载 Release 里的压缩包
+### 方式三：下载 Release 里的压缩包
 
 到 [Releases](https://github.com/Isle-ux/dsh-archive-keeper-plugin/releases) 页面下载
 `dsh-archive-keeper-<版本>.tgz`，然后本地安装：
 
 ```bash
-npm i ./dsh-archive-keeper-1.4.1.tgz
+npm i ./dsh-archive-keeper-1.4.2.tgz
 ```
 
 这种方式不依赖 GitHub 连通性，网络不好时最稳。
@@ -283,11 +292,11 @@ npm i ./dsh-archive-keeper-1.4.1.tgz
 同一个 Release 里附有 `.sha256` 校验和，可用来核对下载是否完整：
 
 ```bash
-sha256sum -c dsh-archive-keeper-1.4.1.tgz.sha256   # Linux / macOS
-certutil -hashfile dsh-archive-keeper-1.4.1.tgz SHA256   # Windows
+sha256sum -c dsh-archive-keeper-1.4.2.tgz.sha256   # Linux / macOS
+certutil -hashfile dsh-archive-keeper-1.4.2.tgz SHA256   # Windows
 ```
 
-### 方式三：克隆源码
+### 方式四：克隆源码
 
 ```bash
 git clone https://github.com/Isle-ux/dsh-archive-keeper-plugin.git

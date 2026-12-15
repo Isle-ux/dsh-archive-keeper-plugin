@@ -295,9 +295,18 @@ First stable release.
 
 ## Install
 
-Three options — pick any one.
+Four options — pick any one.
 
-### Option 1: install straight from GitHub (recommended)
+### Option 1: install from npm (recommended)
+
+```bash
+npm i dsh-archive-keeper
+```
+
+This is the most reliable route: npm serves the published release (currently `1.4.2`), with no
+GitHub connectivity or SSH setup involved. Add it to your profile as described below.
+
+### Option 2: install straight from GitHub
 
 ```bash
 npm i git+https://github.com/Isle-ux/dsh-archive-keeper-plugin.git
@@ -314,14 +323,14 @@ If GitHub is slow or flaky on your network, add a mirror registry:
 npm i git+https://github.com/Isle-ux/dsh-archive-keeper-plugin.git --registry=https://registry.npmmirror.com
 ```
 
-### Option 2: download the tarball from Releases
+### Option 3: download the tarball from Releases
 
 Grab `dsh-archive-keeper-<version>.tgz` from the
 [Releases](https://github.com/Isle-ux/dsh-archive-keeper-plugin/releases) page, then install it
 locally:
 
 ```bash
-npm i ./dsh-archive-keeper-1.4.1.tgz
+npm i ./dsh-archive-keeper-1.4.2.tgz
 ```
 
 This route does not depend on GitHub connectivity, so it is the most reliable when the network
@@ -330,11 +339,11 @@ is unstable.
 Each release also ships a `.sha256` checksum so you can confirm the download is intact:
 
 ```bash
-sha256sum -c dsh-archive-keeper-1.4.1.tgz.sha256        # Linux / macOS
-certutil -hashfile dsh-archive-keeper-1.4.1.tgz SHA256  # Windows
+sha256sum -c dsh-archive-keeper-1.4.2.tgz.sha256        # Linux / macOS
+certutil -hashfile dsh-archive-keeper-1.4.2.tgz SHA256  # Windows
 ```
 
-### Option 3: clone the source
+### Option 4: clone the source
 
 ```bash
 git clone https://github.com/Isle-ux/dsh-archive-keeper-plugin.git
