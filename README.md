@@ -87,6 +87,19 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 
 ## 更新日志
 
+### v1.4.2
+
+**适配 DSH 0.3.0（含 `0.3.0-rc.1` / `0.3.0-rc.2` 桌面版）。**
+
+1. **`engines.dsh` 放宽为 `">=0.2.0-0 <0.4.0-0"`。** 原来的上界 `<0.3.0-0` 会让 DSH 0.3.x
+   在安装或启动时直接拒装本插件；放宽后 0.2.x 与 0.3.x（含 rc）都放行，`0.4.0` 起仍拒绝。
+2. **对照 0.3.0 的升级指南逐项核对，运行代码无需改动。** `conversation.session.header.utilities`
+   座位仍是 `kind: list, scope: session`；`ctx.webServer.register` 路由、`window.__ModuleLoader__.load`
+   客户端契约、`workspace.json` 的 `global.archivedSessionIds`、`session.v4.jsonl.zstd` 会话文件，
+   以及 `dsh --profile headless -` 的 stdin 调用均未变。`0.3.0-rc.1` / `rc.2` 的升级条目只涉及
+   电脑操作（CUA）与移除 rewind，与本插件无关。
+3. **README 兼容性一节同步更新。**
+
 ### v1.4.1
 
 **只动元数据和文档：声明 DSH 版本范围，运行代码零改动。**
@@ -281,14 +294,14 @@ git clone https://github.com/Isle-ux/dsh-archive-keeper-plugin.git
 ### 兼容性
 
 - **作者实测：DSH `0.2.0-rc.2`（开发环境）与 `0.2.1-rc.5`**（Windows 11 桌面版，完整插件栈、真实浏览器、0 报错）。
-- **静态核验：DSH `0.2.2-rc.1`** —— 座位 `conversation.session.header.utilities` 仍存在、宿主半边只依赖 `ctx.webServer / ctx.on / ctx.logger`、客户端半边除 `react` 外不 import 任何宿主私有包、`lib/` 可直接被 Node 24 `import` 且导出完好。这属于静态/加载核验，**未做完整交互回归**。
-- **声明的版本范围：`engines.dsh` = `">=0.2.0-0 <0.3.0-0"`** —— 0.2.x 全线（含 rc）放行，`0.3.0` 起（含 `0.3.0-alpha`）默认拒装：没测过的线不假装兼容。确实要在范围外强装，用 `dsh plugin allow-version <name>@<version> <dsh版本>` 逐版本豁免。
+- **静态核验：DSH `0.2.2-rc.1` 与 `0.3.0-rc.1` / `0.3.0-rc.2`** —— 座位 `conversation.session.header.utilities` 仍存在（`kind: list`、`scope: session`）、宿主半边只依赖 `ctx.webServer / ctx.on / ctx.logger`、客户端 `window.__ModuleLoader__.load` 契约与 `ctx.slots.inject/register` 用法未变、`lib/` 可直接被 Node 24 `import` 且导出完好；并核对了 `workspace.json` 归档字段、`session.v4.jsonl.zstd` 与 `dsh --profile headless -` 调用。这属于静态/加载核验，**未做完整交互回归**。
+- **声明的版本范围：`engines.dsh` = `">=0.2.0-0 <0.4.0-0"`** —— 0.2.x 与 0.3.x（含 rc）全线放行，`0.4.0` 起默认拒装。确实要在范围外强装，用 `dsh plugin allow-version <name>@<version> <dsh版本>` 逐版本豁免。
 - 仅**桌面版 / 网页版**生效：界面半边注册在 `conversation.session.header.utilities` 座位，只有带对话区的宿主才声明这条座位；headless、tui 等宿主里插件不会激活。
 - 需要 Node.js ≥ 20。
 - 提炼步骤会调用模型，需要在 DSH 里配好可用的模型路由。
 
-> ⚠️ 本插件最初按 DSH `0.2.0-rc.2` 开发，`0.2.1-rc.5` 上复验，`0.2.2-rc.1` 上做过静态核验。
-> 版本范围写在 `package.json` 的 `engines.dsh`，DSH 安装器会按它校验（`0.3.0` 起拒装）；
+> ⚠️ 本插件最初按 DSH `0.2.0-rc.2` 开发，`0.2.1-rc.5` 上复验，`0.2.2-rc.1`、`0.3.0-rc.1` / `0.3.0-rc.2` 上做过静态核验。
+> 版本范围写在 `package.json` 的 `engines.dsh`，DSH 安装器会按它校验（`0.4.0` 起拒装）；
 > 如果你的 DSH 版本对插件清单有不同要求（比如 `dsh.client` 字段格式），仍可能需要按你的版本调整 `package.json`。
 
 ### 与其他插件的兼容性
@@ -317,9 +330,9 @@ list slot "..." already has an entry with id "..." (registered by ...)
 
 **④ 我无法保证的部分（诚实说明）**
 
-- **不同 DSH 版本的座位名可能不同。** `conversation.session.header.utilities` 是 DSH `0.2.0-rc.2` 的座位名。如果你的 DSH 版本没有这条座位，插件界面半边**不会报错，但也不会显示** —— 宿主半边（提炼、路由、回收站）仍然正常工作。
-- **我没有在所有 DSH 版本上测试过。** 本插件只在 DSH `0.2.0-rc.2` 与 `0.2.1-rc.5`（Windows 11 桌面版）验证过 —— 完整插件栈、真实浏览器、0 报错。如果你装了之后发现问题，欢迎提 Issue 并附上你的 DSH 版本号。
-- **版本范围已声明，但不是全版本承诺。** `package.json` 里写的是 `engines.dsh = ">=0.2.0-0 <0.3.0-0"`：DSH 的安装器读的就是这个字段（`engines.dsh` 优先于 `peerDependencies` 里的 `@deepseek-ai/dsh*`），范围外会直接拒装，而不是装上去再静默出错。`0.2.x` 内我按上面的实测与核验范围负责；`0.3.0` 起请先自己跑一遍再放宽。
+- **不同 DSH 版本的座位名可能不同。** `conversation.session.header.utilities` 是 DSH `0.2.0-rc.2` 起的座位名，`0.3.0-rc.1` / `0.3.0-rc.2` 仍保留（`kind: list`、`scope: session`）。如果你的 DSH 版本没有这条座位，插件界面半边**不会报错，但也不会显示** —— 宿主半边（提炼、路由、回收站）仍然正常工作。
+- **我没有在所有 DSH 版本上逐一做交互测试。** 完整交互验证在 DSH `0.2.0-rc.2` 与 `0.2.1-rc.5`（Windows 11 桌面版）做过；`0.2.2-rc.1`、`0.3.0-rc.1` / `0.3.0-rc.2` 为静态/加载核验。如果你装了之后发现问题，欢迎提 Issue 并附上你的 DSH 版本号。
+- **版本范围已声明，但不是全版本承诺。** `package.json` 里写的是 `engines.dsh = ">=0.2.0-0 <0.4.0-0"`：DSH 的安装器读的就是这个字段（`engines.dsh` 优先于 `peerDependencies` 里的 `@deepseek-ai/dsh*`），范围外会直接拒装，而不是装上去再静默出错。`0.2.x` 与 `0.3.x` 内我按上面的实测与核验范围负责；`0.4.0` 起请先自己跑一遍再放宽。
 
 ---
 

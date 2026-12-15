@@ -106,6 +106,21 @@ archive list (recovery falls back to DSH's own `workspace.json` backup).
 
 ## Changelog
 
+### v1.4.2
+
+**Compatibility update for DSH 0.3.0 (including the `0.3.0-rc.1` / `0.3.0-rc.2` desktop builds).**
+
+1. **`engines.dsh` is widened to `">=0.2.0-0 <0.4.0-0"`.** The old upper bound `<0.3.0-0` made
+   DSH 0.3.x refuse to install or start the plugin. The new range admits all of `0.2.x` and `0.3.x`
+   (prereleases included) and still refuses `0.4.0` and up.
+2. **Checked against the 0.3.0 upgrade guides — no runtime code change is needed.** The
+   `conversation.session.header.utilities` slot is still `kind: list, scope: session`; the
+   `ctx.webServer.register` routes, the `window.__ModuleLoader__.load` client contract, the
+   `global.archivedSessionIds` field in `workspace.json`, the `session.v4.jsonl.zstd` session files,
+   and the `dsh --profile headless -` stdin call are unchanged. The rc.1 / rc.2 upgrade items only
+   cover Computer Use and the removal of rewind, neither of which this plugin uses.
+3. **README compatibility section updated to match.**
+
 ### v1.4.1
 
 **Metadata and docs only — the runtime code is untouched.**
@@ -327,14 +342,17 @@ plugins). This package **bundles all runtime code** — no extra dependencies to
 
 - **Exercised by the author: DSH `0.2.0-rc.2` (development) and `0.2.1-rc.5`**
   (Windows 11 desktop, full plugin stack, real browser, 0 errors).
-- **Statically verified: DSH `0.2.2-rc.1`** — the `conversation.session.header.utilities` slot still
-  exists, the host half only touches `ctx.webServer / ctx.on / ctx.logger`, the client half imports
-  nothing host-private besides `react`, and `lib/` imports cleanly under Node 24 with intact exports.
-  This is a static/load-time check, **not a full interaction regression**.
-- **Declared range: `engines.dsh = ">=0.2.0-0 <0.3.0-0"`** — all of `0.2.x` (prereleases included)
-  is allowed; `0.3.0` and up (including `0.3.0-alpha`) is refused by default, because an untested
-  line should not pretend to be compatible. To force an install outside the range, exempt one exact
-  version at a time with `dsh plugin allow-version <name>@<version> <dsh-version>`.
+- **Statically verified: DSH `0.2.2-rc.1` and `0.3.0-rc.1` / `0.3.0-rc.2`** — the
+  `conversation.session.header.utilities` slot still exists (`kind: list`, `scope: session`), the
+  host half only touches `ctx.webServer / ctx.on / ctx.logger`, the client-side
+  `window.__ModuleLoader__.load` contract and `ctx.slots.inject/register` usage are unchanged, and
+  `lib/` imports cleanly under Node 24 with intact exports. Also checked: the `workspace.json`
+  archive field, `session.v4.jsonl.zstd`, and the `dsh --profile headless -` call. This is a
+  static/load-time check, **not a full interaction regression**.
+- **Declared range: `engines.dsh = ">=0.2.0-0 <0.4.0-0"`** — all of `0.2.x` and `0.3.x`
+  (prereleases included) is allowed; `0.4.0` and up is refused by default. To force an install
+  outside the range, exempt one exact version at a time with
+  `dsh plugin allow-version <name>@<version> <dsh-version>`.
 - **Desktop / web only.** The client half registers into the
   `conversation.session.header.utilities` slot, which only hosts with a conversation view
   declare. In headless, TUI and similar hosts the plugin simply does not activate.
@@ -342,10 +360,10 @@ plugins). This package **bundles all runtime code** — no extra dependencies to
 - The digest step calls a model, so you need a working model route configured in DSH.
 
 > ⚠️ This plugin was originally developed against DSH `0.2.0-rc.2`, re-verified on `0.2.1-rc.5`, and
-> statically checked on `0.2.2-rc.1`. The version range lives in `package.json` as `engines.dsh` and
-> the DSH installer enforces it (`0.3.0` and up is refused). If your DSH version has different
-> requirements for plugin manifests (e.g. the `dsh.client` field format), you may still need to
-> adjust `package.json` for your version.
+> statically checked on `0.2.2-rc.1`, `0.3.0-rc.1` and `0.3.0-rc.2`. The version range lives in
+> `package.json` as `engines.dsh` and the DSH installer enforces it (`0.4.0` and up is refused). If
+> your DSH version has different requirements for plugin manifests (e.g. the `dsh.client` field
+> format), you may still need to adjust `package.json` for your version.
 
 ### Compatibility with other plugins
 
@@ -384,18 +402,19 @@ Keeper — it is mentioned only as an example of what a slot conflict looks like
 
 **④ What I cannot guarantee (stated honestly)**
 
-- **Slot names may differ across DSH versions.** `conversation.session.header.utilities` is the
-  slot name in DSH `0.2.0-rc.2`. If your DSH version does not declare that slot,
-  the client half will **not error — it simply will not appear**. The host half (digesting, routes,
-  trash) keeps working regardless.
-- **This plugin has not been tested across all DSH versions.** It was verified only on DSH
-  `0.2.0-rc.2` and `0.2.1-rc.5` (Windows 11 desktop) — full plugin stack, real browser, 0 errors. If you hit a
-  problem, please open an Issue with your DSH version number.
+- **Slot names may differ across DSH versions.** `conversation.session.header.utilities` has been the
+  slot name since DSH `0.2.0-rc.2` and is still declared in `0.3.0-rc.1` / `0.3.0-rc.2` (`kind: list`,
+  `scope: session`). If your DSH version does not declare that slot, the client half will **not
+  error — it simply will not appear**. The host half (digesting, routes, trash) keeps working.
+- **This plugin has not been interaction-tested on every DSH version.** Full interaction verification
+  was done on DSH `0.2.0-rc.2` and `0.2.1-rc.5` (Windows 11 desktop); `0.2.2-rc.1`,
+  `0.3.0-rc.1` / `0.3.0-rc.2` were statically/load checked. If you hit a problem, please open an Issue
+  with your DSH version number.
 - **A version range is declared, but it is not an all-version promise.** `package.json` carries
-  `engines.dsh = ">=0.2.0-0 <0.3.0-0"`, which is the field the DSH installer actually reads
+  `engines.dsh = ">=0.2.0-0 <0.4.0-0"`, which is the field the DSH installer actually reads
   (`engines.dsh` wins over any `@deepseek-ai/dsh*` peer). Outside the range the install is refused
-  outright instead of failing silently at runtime. Inside `0.2.x` I stand behind the checks above;
-  from `0.3.0` on, widen the range only after running it yourself.
+  outright instead of failing silently at runtime. Inside `0.2.x` and `0.3.x` I stand behind the
+  checks above; from `0.4.0` on, widen the range only after running it yourself.
 
 ---
 
