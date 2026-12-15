@@ -1,0 +1,40 @@
+name: publish
+
+# 发布到 npm。
+# 触发方式：
+#   1. 手动：Actions → publish → Run workflow
+#   2. 打 tag：git tag v1.4.3 && git push origin v1.4.3
+#
+# 需要先在仓库 Settings → Secrets and variables → Actions 里添加：
+#   NPM_TOKEN = npm Granular Access Token（Packages: Read and write，勾选 Bypass 2FA）
+#
+# 不在任何文件里保存 token；workflow 只从 secrets 读取。
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Show package identity
+        run: node -e "const p=require('./package.json');console.log(p.name+'@'+p.version)"
+
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
