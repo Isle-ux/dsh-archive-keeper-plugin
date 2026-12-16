@@ -1,6 +1,6 @@
 # dsh-archive-keeper
 
-[![DSH 0.2.x / 0.3.x](https://img.shields.io/badge/DSH-0.2.x%20%7C%200.3.x-4B6BFB)](https://github.com/Isle-ux/dsh-archive-keeper-plugin#compatibility)
+[![DSH 0.2.3+ / 0.3.x](https://img.shields.io/badge/DSH-0.2.3%2B%20%7C%200.3.x-4B6BFB)](https://github.com/Isle-ux/dsh-archive-keeper-plugin#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-archive-keeper)](https://www.npmjs.com/package/dsh-archive-keeper)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Isle-ux/dsh-archive-keeper-plugin?label=release)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/releases)
@@ -113,6 +113,14 @@ archive list (recovery falls back to DSH's own `workspace.json` backup).
 ---
 
 ## Changelog
+
+### v1.4.3
+
+**Route-admission disclosure fixed, following the awesome-dsh-plugin maintainer's suggestion.**
+
+1. **All 11 `/archive-keeper/*` HTTP routes now declare `auth: 'required'` explicitly** instead of relying on the default.
+2. **`engines.dsh` is tightened to `">=0.2.3-0 <0.4.0-0"`** — explicit route admission requires DSH 0.2.3+.
+3. The directory entry's "without DSH route admission" disclosure has a removal PR.
 
 ### v1.4.2
 
@@ -304,7 +312,7 @@ Four options — pick any one.
 npm i dsh-archive-keeper
 ```
 
-This is the most reliable route: npm serves the published release (currently `1.4.2`), with no
+This is the most reliable route: npm serves the published release (currently `1.4.3`), with no
 GitHub connectivity or SSH setup involved. Add it to your profile as described below.
 
 ### Option 2: install straight from GitHub
@@ -331,7 +339,7 @@ Grab `dsh-archive-keeper-<version>.tgz` from the
 locally:
 
 ```bash
-npm i ./dsh-archive-keeper-1.4.2.tgz
+npm i ./dsh-archive-keeper-1.4.3.tgz
 ```
 
 This route does not depend on GitHub connectivity, so it is the most reliable when the network
@@ -340,8 +348,8 @@ is unstable.
 Each release also ships a `.sha256` checksum so you can confirm the download is intact:
 
 ```bash
-sha256sum -c dsh-archive-keeper-1.4.2.tgz.sha256        # Linux / macOS
-certutil -hashfile dsh-archive-keeper-1.4.2.tgz SHA256  # Windows
+sha256sum -c dsh-archive-keeper-1.4.3.tgz.sha256        # Linux / macOS
+certutil -hashfile dsh-archive-keeper-1.4.3.tgz SHA256  # Windows
 ```
 
 ### Option 4: clone the source
@@ -366,10 +374,13 @@ plugins). This package **bundles all runtime code** — no extra dependencies to
   `lib/` imports cleanly under Node 24 with intact exports. Also checked: the `workspace.json`
   archive field, `session.v4.jsonl.zstd`, and the `dsh --profile headless -` call. This is a
   static/load-time check, **not a full interaction regression**.
-- **Declared range: `engines.dsh = ">=0.2.0-0 <0.4.0-0"`** — all of `0.2.x` and `0.3.x`
-  (prereleases included) is allowed; `0.4.0` and up is refused by default. To force an install
+- **Declared range: `engines.dsh = ">=0.2.3-0 <0.4.0-0"`** — `0.2.3+` and `0.3.x`
+  (prereleases included) are allowed; `0.4.0` and up is refused by default. `0.2.0`–`0.2.2` are no
+  longer supported because explicit route admission needs 0.2.3+. To force an install
   outside the range, exempt one exact version at a time with
   `dsh plugin allow-version <name>@<version> <dsh-version>`.
+- **Route admission:** every `/archive-keeper/*` HTTP route declares `auth: 'required'` explicitly
+  and goes through DSH's `webserver/authorize` admission instead of relying on the default.
 - **Desktop / web only.** The client half registers into the
   `conversation.session.header.utilities` slot, which only hosts with a conversation view
   declare. In headless, TUI and similar hosts the plugin simply does not activate.
@@ -441,9 +452,9 @@ Keeper — it is mentioned only as an example of what a slot conflict looks like
   `0.3.0-rc.1` / `0.3.0-rc.2` were statically/load checked. If you hit a problem, please open an Issue
   with your DSH version number.
 - **A version range is declared, but it is not an all-version promise.** `package.json` carries
-  `engines.dsh = ">=0.2.0-0 <0.4.0-0"`, which is the field the DSH installer actually reads
+  `engines.dsh = ">=0.2.3-0 <0.4.0-0"`, which is the field the DSH installer actually reads
   (`engines.dsh` wins over any `@deepseek-ai/dsh*` peer). Outside the range the install is refused
-  outright instead of failing silently at runtime. Inside `0.2.x` and `0.3.x` I stand behind the
+  outright instead of failing silently at runtime. Inside `0.2.3+` and `0.3.x` I stand behind the
   checks above; from `0.4.0` on, widen the range only after running it yourself.
 
 ---

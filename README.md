@@ -1,6 +1,6 @@
 # dsh-archive-keeper（归档守护）
 
-[![DSH 0.2.x / 0.3.x](https://img.shields.io/badge/DSH-0.2.x%20%7C%200.3.x-4B6BFB)](https://github.com/Isle-ux/dsh-archive-keeper-plugin#%E5%85%BC%E5%AE%B9%E6%80%A7)
+[![DSH 0.2.3+ / 0.3.x](https://img.shields.io/badge/DSH-0.2.3%2B%20%7C%200.3.x-4B6BFB)](https://github.com/Isle-ux/dsh-archive-keeper-plugin#%E5%85%BC%E5%AE%B9%E6%80%A7)
 [![npm](https://img.shields.io/npm/v/dsh-archive-keeper)](https://www.npmjs.com/package/dsh-archive-keeper)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Isle-ux/dsh-archive-keeper-plugin?label=release)](https://github.com/Isle-ux/dsh-archive-keeper-plugin/releases)
@@ -94,6 +94,14 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 ---
 
 ## 更新日志
+
+### v1.4.3
+
+**按 awesome-dsh-plugin 维护者建议，补齐路由准入声明。**
+
+1. **11 条 `/archive-keeper/*` HTTP 路由全部显式声明 `auth: 'required'`**，不再依赖默认值。
+2. **`engines.dsh` 收紧下界为 `">=0.2.3-0 <0.4.0-0"`** —— 显式路由准入需要 DSH 0.2.3+。
+3. 目录条目里的「未接入 DSH 路由准入」披露句已申请移除。
 
 ### v1.4.2
 
@@ -259,7 +267,7 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 npm i dsh-archive-keeper
 ```
 
-这是最稳的方式：npm 上的是已发布的正式版本（当前 `1.4.2`），不用连 GitHub，也不用管 SSH。
+这是最稳的方式：npm 上的是已发布的正式版本（当前 `1.4.3`），不用连 GitHub，也不用管 SSH。
 装好后按下面的说明加进 profile 即可。
 
 ### 方式二：从 GitHub 直接安装
@@ -285,7 +293,7 @@ npm i git+https://github.com/Isle-ux/dsh-archive-keeper-plugin.git --registry=ht
 `dsh-archive-keeper-<版本>.tgz`，然后本地安装：
 
 ```bash
-npm i ./dsh-archive-keeper-1.4.2.tgz
+npm i ./dsh-archive-keeper-1.4.3.tgz
 ```
 
 这种方式不依赖 GitHub 连通性，网络不好时最稳。
@@ -293,8 +301,8 @@ npm i ./dsh-archive-keeper-1.4.2.tgz
 同一个 Release 里附有 `.sha256` 校验和，可用来核对下载是否完整：
 
 ```bash
-sha256sum -c dsh-archive-keeper-1.4.2.tgz.sha256   # Linux / macOS
-certutil -hashfile dsh-archive-keeper-1.4.2.tgz SHA256   # Windows
+sha256sum -c dsh-archive-keeper-1.4.3.tgz.sha256   # Linux / macOS
+certutil -hashfile dsh-archive-keeper-1.4.3.tgz SHA256   # Windows
 ```
 
 ### 方式四：克隆源码
@@ -312,7 +320,8 @@ git clone https://github.com/Isle-ux/dsh-archive-keeper-plugin.git
 
 - **作者实测：DSH `0.2.0-rc.2`（开发环境）与 `0.2.1-rc.5`**（Windows 11 桌面版，完整插件栈、真实浏览器、0 报错）。
 - **静态核验：DSH `0.2.2-rc.1` 与 `0.3.0-rc.1` / `0.3.0-rc.2`** —— 座位 `conversation.session.header.utilities` 仍存在（`kind: list`、`scope: session`）、宿主半边只依赖 `ctx.webServer / ctx.on / ctx.logger`、客户端 `window.__ModuleLoader__.load` 契约与 `ctx.slots.inject/register` 用法未变、`lib/` 可直接被 Node 24 `import` 且导出完好；并核对了 `workspace.json` 归档字段、`session.v4.jsonl.zstd` 与 `dsh --profile headless -` 调用。这属于静态/加载核验，**未做完整交互回归**。
-- **声明的版本范围：`engines.dsh` = `">=0.2.0-0 <0.4.0-0"`** —— 0.2.x 与 0.3.x（含 rc）全线放行，`0.4.0` 起默认拒装。确实要在范围外强装，用 `dsh plugin allow-version <name>@<version> <dsh版本>` 逐版本豁免。
+- **声明的版本范围：`engines.dsh` = `">=0.2.3-0 <0.4.0-0"`** —— 0.2.3+ 与 0.3.x（含 rc）放行，`0.4.0` 起默认拒装。0.2.0–0.2.2 不再支持，因为显式路由准入需要 0.2.3+。确实要在范围外强装，用 `dsh plugin allow-version <name>@<version> <dsh版本>` 逐版本豁免。
+- **路由准入：** 所有 `/archive-keeper/*` HTTP 路由都显式声明 `auth: 'required'`，由 DSH 的 `webserver/authorize` 准入机制校验；不再依赖默认值。
 - 仅**桌面版 / 网页版**生效：界面半边注册在 `conversation.session.header.utilities` 座位，只有带对话区的宿主才声明这条座位；headless、tui 等宿主里插件不会激活。
 - 需要 Node.js ≥ 20。
 - 提炼步骤会调用模型，需要在 DSH 里配好可用的模型路由。
@@ -362,7 +371,7 @@ list slot "..." already has an entry with id "..." (registered by ...)
 
 - **不同 DSH 版本的座位名可能不同。** `conversation.session.header.utilities` 是 DSH `0.2.0-rc.2` 起的座位名，`0.3.0-rc.1` / `0.3.0-rc.2` 仍保留（`kind: list`、`scope: session`）。如果你的 DSH 版本没有这条座位，插件界面半边**不会报错，但也不会显示** —— 宿主半边（提炼、路由、回收站）仍然正常工作。
 - **我没有在所有 DSH 版本上逐一做交互测试。** 完整交互验证在 DSH `0.2.0-rc.2` 与 `0.2.1-rc.5`（Windows 11 桌面版）做过；`0.2.2-rc.1`、`0.3.0-rc.1` / `0.3.0-rc.2` 为静态/加载核验。如果你装了之后发现问题，欢迎提 Issue 并附上你的 DSH 版本号。
-- **版本范围已声明，但不是全版本承诺。** `package.json` 里写的是 `engines.dsh = ">=0.2.0-0 <0.4.0-0"`：DSH 的安装器读的就是这个字段（`engines.dsh` 优先于 `peerDependencies` 里的 `@deepseek-ai/dsh*`），范围外会直接拒装，而不是装上去再静默出错。`0.2.x` 与 `0.3.x` 内我按上面的实测与核验范围负责；`0.4.0` 起请先自己跑一遍再放宽。
+- **版本范围已声明，但不是全版本承诺。** `package.json` 里写的是 `engines.dsh = ">=0.2.3-0 <0.4.0-0"`：DSH 的安装器读的就是这个字段（`engines.dsh` 优先于 `peerDependencies` 里的 `@deepseek-ai/dsh*`），范围外会直接拒装，而不是装上去再静默出错。`0.2.3+` 与 `0.3.x` 内我按上面的实测与核验范围负责；`0.4.0` 起请先自己跑一遍再放宽。
 
 ---
 
