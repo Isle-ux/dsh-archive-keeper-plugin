@@ -95,6 +95,25 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 
 ## 更新日志
 
+### v1.5.0
+
+**功能与界面大版本。**
+
+1. 新增「引用到新对话」：在任意归档卡片展开后引用该归档，直接打开一个新对话；
+   原文存在时使用原生 `@会话` 引用，原文已精简时退回归档摘要引用块。
+2. 新增两个可切换皮肤：`雾蓝玻璃`（dsh-go 风格半透明玻璃）与 `深色`（实色）；
+   对话头部入口本身保持透明。
+3. 后台任务会话只计数、不单独显示：用户对话标题后显示 `（N）`，点击后只有
+   「永久删除」这个动作；删除前确认，不删除父对话。
+4. `mnemon-review-*` / `mnemon-task-*` 按 ID 前缀硬排除，不显示、不计数、不提炼，
+   即使包含工具片段也不会进入插件作用范围。
+5. 零用户轮空会话不再生成摘要；keeper 只记 `empty` 终态后跳过。
+6. 提炼失败有明确去向：支持单条重试、全部重试、移出归档；headless 提炼子进程
+   会从 `.credentials.yaml` 注入已有 provider key，修复批量
+   `MISSING_CREDENTIAL` 失败。
+7. 移除「值得留存」筛选与默认「值得留存」标签；自定义齿轮改为标签与规则。
+8. 全部 14 条 `/archive-keeper/*` 路由均显式声明 `auth: 'required'`。
+
 ### v1.4.3
 
 **按 awesome-dsh-plugin 维护者建议，补齐路由准入声明。**
@@ -267,7 +286,7 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 npm i dsh-archive-keeper
 ```
 
-这是最稳的方式：npm 上的是已发布的正式版本（当前 `1.4.3`），不用连 GitHub，也不用管 SSH。
+这是最稳的方式：npm 上的是已发布的正式版本（当前 `1.5.0`），不用连 GitHub，也不用管 SSH。
 装好后按下面的说明加进 profile 即可。
 
 ### 方式二：从 GitHub 直接安装
@@ -293,7 +312,7 @@ npm i git+https://github.com/Isle-ux/dsh-archive-keeper-plugin.git --registry=ht
 `dsh-archive-keeper-<版本>.tgz`，然后本地安装：
 
 ```bash
-npm i ./dsh-archive-keeper-1.4.3.tgz
+npm i ./dsh-archive-keeper-1.5.0.tgz
 ```
 
 这种方式不依赖 GitHub 连通性，网络不好时最稳。
@@ -301,8 +320,8 @@ npm i ./dsh-archive-keeper-1.4.3.tgz
 同一个 Release 里附有 `.sha256` 校验和，可用来核对下载是否完整：
 
 ```bash
-sha256sum -c dsh-archive-keeper-1.4.3.tgz.sha256   # Linux / macOS
-certutil -hashfile dsh-archive-keeper-1.4.3.tgz SHA256   # Windows
+sha256sum -c dsh-archive-keeper-1.5.0.tgz.sha256   # Linux / macOS
+certutil -hashfile dsh-archive-keeper-1.5.0.tgz SHA256   # Windows
 ```
 
 ### 方式四：克隆源码
@@ -401,6 +420,9 @@ list slot "..." already has an entry with id "..." (registered by ...)
 | 方法 | 路径 | 作用 |
 | --- | --- | --- |
 | GET | `/archive-keeper/list` | 全部摘要 + 你的选择 + 原文 / 回收站情况 |
+| POST | `/archive-keeper/retry` | 重试一条提炼失败的会话 |
+| POST | `/archive-keeper/retry-failed` | 重试全部当前 error 的用户会话 |
+| POST | `/archive-keeper/delete-background-tasks` | 确认后永久删除某用户对话名下的后台任务会话 |
 | GET | `/archive-keeper/customize` | 读取标签与规则 |
 | POST | `/archive-keeper/tag` | 增删标签、给会话打 / 取消标签 |
 | POST | `/archive-keeper/rule` | 增删改收纳规则 / 自动打标签规则 |

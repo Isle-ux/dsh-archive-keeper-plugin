@@ -114,6 +114,27 @@ archive list (recovery falls back to DSH's own `workspace.json` backup).
 
 ## Changelog
 
+### v1.5.0
+
+**Major feature and interface release.**
+
+1. **Quote into a new conversation** from any expanded archive card. Existing source
+   sessions use a native `@session` reference; trimmed archives fall back to a digest blockquote.
+2. **Two selectable skins** — `Mist Glass` (dsh-go-style translucent glass) and `Dark`
+   (solid). The header entry itself remains transparent.
+3. **Background task sessions are counted, not listed.** A user conversation shows `(N)`;
+   clicking it offers only a confirmed permanent delete of those child sessions.
+4. **Mnemon internal sessions are hard-excluded** by `mnemon-review-*` / `mnemon-task-*`
+   id prefix: no entry, no count, no digest, no retries.
+5. **Zero-user-turn empty sessions** no longer produce a digest; the keeper records an
+   `empty` terminal state and skips them.
+6. **Resolve extraction failures**: retry one, retry all, or move out of the archive.
+   Headless refinement now injects existing provider keys from `.credentials.yaml`,
+   fixing the batch `MISSING_CREDENTIAL` failures.
+7. Removed the “worth keeping” filter and automatic label; the gear now only manages
+   labels and rules.
+8. All 14 `/archive-keeper/*` routes explicitly declare `auth: 'required'`.
+
 ### v1.4.3
 
 **Route-admission disclosure fixed, following the awesome-dsh-plugin maintainer's suggestion.**
@@ -312,7 +333,7 @@ Four options — pick any one.
 npm i dsh-archive-keeper
 ```
 
-This is the most reliable route: npm serves the published release (currently `1.4.3`), with no
+This is the most reliable route: npm serves the published release (currently `1.5.0`), with no
 GitHub connectivity or SSH setup involved. Add it to your profile as described below.
 
 ### Option 2: install straight from GitHub
@@ -339,7 +360,7 @@ Grab `dsh-archive-keeper-<version>.tgz` from the
 locally:
 
 ```bash
-npm i ./dsh-archive-keeper-1.4.3.tgz
+npm i ./dsh-archive-keeper-1.5.0.tgz
 ```
 
 This route does not depend on GitHub connectivity, so it is the most reliable when the network
@@ -348,8 +369,8 @@ is unstable.
 Each release also ships a `.sha256` checksum so you can confirm the download is intact:
 
 ```bash
-sha256sum -c dsh-archive-keeper-1.4.3.tgz.sha256        # Linux / macOS
-certutil -hashfile dsh-archive-keeper-1.4.3.tgz SHA256  # Windows
+sha256sum -c dsh-archive-keeper-1.5.0.tgz.sha256        # Linux / macOS
+certutil -hashfile dsh-archive-keeper-1.5.0.tgz SHA256  # Windows
 ```
 
 ### Option 4: clone the source
@@ -486,6 +507,9 @@ Optional environment variables:
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/archive-keeper/list` | All digests + your choices + transcript/trash status |
+| POST | `/archive-keeper/retry` | Retry one failed digest |
+| POST | `/archive-keeper/retry-failed` | Retry every user session currently in `error` |
+| POST | `/archive-keeper/delete-background-tasks` | Permanently delete a user conversation's background-task sessions after confirmation |
 | GET | `/archive-keeper/customize` | Read labels and rules |
 | POST | `/archive-keeper/tag` | Add/remove labels, label or unlabel sessions |
 | POST | `/archive-keeper/rule` | Add/update/remove admission and auto-label rules |
