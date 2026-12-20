@@ -69,3 +69,19 @@ test('permanentDelete rejects path traversal ids', () => {
   const result = decisions.permanentDelete('../../outside');
   assert.equal(result.status, 'error');
 });
+
+test('permanentDelete clears an item already in the deleted/trash state', () => {
+  const id = 'session-delete-from-trash';
+  const sessionDir = path.join(home, 'sessions', 'ws', id);
+  fs.mkdirSync(sessionDir, { recursive: true });
+  fs.writeFileSync(path.join(sessionDir, 'session.v4.jsonl.zstd'), Buffer.alloc(32, 3));
+  const first = decisions.hardDelete(id);
+  assert.equal(first.status, 'deleted');
+  assert.equal(fs.existsSync(sessionDir), false);
+  assert.ok(decisions.listTrash().some((item) => item.id === id));
+  const result = decisions.permanentDelete(id);
+  assert.equal(result.status, 'permanently-deleted');
+  assert.equal(result.restorable, false);
+  assert.equal(decisions.listTrash().some((item) => item.id === id), false);
+  assert.equal(decisions.getDecision(id).decision, 'keepBoth');
+});
