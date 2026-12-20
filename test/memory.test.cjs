@@ -69,6 +69,7 @@ test('source fingerprint refreshes stale cache', async () => {
   try {
     const atlas = createMemoryAtlas({ root, dshHome: home, log: () => {} });
     assert.equal(atlas.status('x').indexed, 0);
+    await new Promise((resolve) => setTimeout(resolve, 20));
     fs.writeFileSync(path.join(root, 'digests', 'session-new.json'), JSON.stringify({
       id: 'session-new',
       title: '新的示例归档',
