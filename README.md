@@ -99,7 +99,29 @@ DSH 的「归档」只改标记、不动磁盘。时间一长，`$DSH_HOME/sessi
 
 ---
 
+## 隐私与记忆索引
+
+动态记忆索引只写入本地 `archive-keeper/state/memory-atlas.json`，不上传会话内容。
+索引中可能包含会话标题、摘要、核心关键词，以及最多 320 字的轮次片段；如果不想保留，
+可在「记忆」面板点击「清空索引」。清空不会删除 DSH 会话原文；点击「重建索引」后才会重新生成。
+
+---
+
 ## 更新日志
+
+### v1.5.2
+
+**稳定性、可读性与性能修复。**
+
+1. 修复实时会话在 `turn/end` 后覆盖 `turnAtoms` 的问题：保留已有摘要原子，并累积每轮用户发言重新生成轮次原子。
+2. 记忆索引增加源指纹（workspace / sessions / digests / keeper state）与 5 秒节流自动重建；索引版本升到 v3。
+3. 图谱 Canvas 改为按需绘制：入场动画结束后停止 `requestAnimationFrame`，仅在拖动、缩放、悬停、选中和切换隧道时重绘。
+4. 分类结果增加 `entity`、`task`、`confidence`、`typePath`；主题簇按「实体 · 任务」命名，降低泛化正则造成的「其他」桶。
+5. 同前缀合并改用非通用关键词作为分组键，避免 `dsh`、`现在`、`问题` 等通用词误合并；右侧保留各轮明细。
+6. 图谱页增加窄窗口 container query：窄屏时标题换行、画布与右侧详情栏纵向排列。
+7. 「记忆」面板新增「清空索引」入口；服务端支持 `POST /archive-keeper/memory {action:"clear"}`。
+8. `/memory/graph?max=` 限制到 1–300；新增 `npm test`、客户端契约测试和 GitHub Actions `test` workflow。
+9. 本地插件版本统一为 1.5.2（此前本地开发版本与 npm 发布版本不一致）。
 
 ### v1.5.1
 

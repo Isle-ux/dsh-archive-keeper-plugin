@@ -114,6 +114,14 @@ archive list (recovery falls back to DSH's own `workspace.json` backup).
 
 ## Changelog
 
+### v1.5.2
+
+Stability, readability, and performance fixes: live turn atoms are preserved; memory index
+refreshes from source fingerprints; canvas rendering is on-demand instead of a permanent
+30fps loop; graph entities/tasks/confidence are exposed; same-prefix grouping skips generic
+words; narrow layouts stack cleanly; the memory index can be cleared locally; graph `max`
+is clamped; tests and a test workflow were added.
+
 ### v1.5.0
 
 **Major feature and interface release.**
