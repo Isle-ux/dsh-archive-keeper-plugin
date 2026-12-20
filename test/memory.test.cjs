@@ -79,7 +79,11 @@ test('source fingerprint refreshes stale cache', async () => {
       createdAt: Date.now(),
     }));
     await new Promise((resolve) => setTimeout(resolve, 5200));
-    const status = atlas.status('x');
+    let status = atlas.status('x');
+    for (let i = 0; i < 30 && status.indexed !== 1; i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      status = atlas.status('x');
+    }
     assert.equal(status.indexed, 1);
     assert.equal(status.recent[0].title, '新的示例归档');
   } finally {

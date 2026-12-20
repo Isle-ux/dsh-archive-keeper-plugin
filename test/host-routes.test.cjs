@@ -16,4 +16,6 @@ test('memory graph max is bounded in the host route', () => {
   const source = fs.readFileSync(path.resolve(__dirname, '..', 'lib', 'index.js'), 'utf8');
   assert.match(source, /Math\.min\(300,\s*Math\.max\(1,\s*Math\.floor\(requested\)\)\)/);
   assert.match(source, /body\.action === 'clear'/);
+  assert.match(source, /deleteFiles === true/);
+  assert.match(source, /confirm !== true/);
 });
